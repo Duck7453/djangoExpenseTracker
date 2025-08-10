@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="stylesheet" href="{% static 'budget/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>NEW TRANS</h1>
+        <ul class="nav-list">
+        <li><a href="{% url 'today' %}">Today</a></li>
+        <li><a href="{% url 'budget' %}">Budget</a></li>
+        <li><a href="{% url 'transactions' %}">Transactions</a></li>
+        <li><a href="{% url 'accounts' %}">Accounts</a></li>
+        <li><a href="{% url 'insights' %}">Insights</a></li>
+        </ul>
+</body>
+</html>

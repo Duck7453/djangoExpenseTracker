@@ -1,0 +1,19 @@
+
+.header-bar {
+    background-color: #a7eca5;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 625px;
+    padding: 10px;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    margin: 0px 0px;
+    width: 905px;
+    border-radius: 12px;
+}
+
+body {
+    padding-top: 120px;
+}

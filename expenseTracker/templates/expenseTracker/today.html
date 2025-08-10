@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% static 'expenseTracker/todayCss.css' %}">
+    <title>Home</title>
+</head>
+<body>
+    <div class="header-bar">
+        <h1>Hey, Benjamin</h1>
+        <a href="{% url 'profile' %}"><img src="C:\Users\Benja\OneDrive\Desktop\ExpenseTracker\html\images\blankpfp.webp" alt="pfp" class="circle-img"></a>
+    </div>
+    <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+    </ul>
+
+    <div class="streak-bar">
+        <h2>Build your Streak!</h2>
+        <div class="days-bar">
+            <img src="C:\Users\Benja\OneDrive\Desktop\ExpenseTracker\html\images\download-white-circle-png-701751694615460wdwmhw56hg.png" alt="white circle" class="circle-img">
+            <img src="C:\Users\Benja\OneDrive\Desktop\ExpenseTracker\html\images\download-white-circle-png-701751694615460wdwmhw56hg.png" alt="white circle" class="circle-img">
+            <img src="C:\Users\Benja\OneDrive\Desktop\ExpenseTracker\html\images\download-white-circle-png-701751694615460wdwmhw56hg.png" alt="white circle" class="circle-img">
+            <img src="C:\Users\Benja\OneDrive\Desktop\ExpenseTracker\html\images\download-white-circle-png-701751694615460wdwmhw56hg.png" alt="white circle" class="circle-img">
+            <img src="C:\Users\Benja\OneDrive\Desktop\ExpenseTracker\html\images\download-white-circle-png-701751694615460wdwmhw56hg.png" alt="white circle" class="circle-img">
+            <img src="C:\Users\Benja\OneDrive\Desktop\ExpenseTracker\html\images\download-white-circle-png-701751694615460wdwmhw56hg.png" alt="white circle" class="circle-img">
+            <img src="C:\Users\Benja\OneDrive\Desktop\ExpenseTracker\html\images\download-white-circle-png-701751694615460wdwmhw56hg.png" alt="white circle" class="circle-img">
+        </div>
+    </div>
+
+    <div class="lessons-list">
+        <h2>Lessons</h2>
+        <ul>
+            <li> link placeholder </li>
+            <li> link placeholder </li>
+            <li> link placeholder </li>
+            <li> link placeholder </li>
+        </ul>
+    </div>
+
+    <div class="todo-list">
+        <h1>Welcome to your To-Do list!</h1>
+    </div>
+
+    <div class="budget-bar">
+        <h1>Budget Summary</h1>
+        <h2>Month - Year</h2>
+        <h3>planned income (placeholder)</h3>
+        <ul>
+            <li>Giving       (amount and %)</li>
+            <li>Savings          (amount and %)</li>
+            <li>Housing     (amount and %)</li>
+        </ul>
+        <a href="{% url 'budgetSummary' %}">Full Summary</a>
+    </div>
+</body>
+</html>

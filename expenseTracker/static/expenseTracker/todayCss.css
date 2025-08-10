@@ -1,0 +1,88 @@
+h1 {
+    background-color: #a7eca5; 
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.circle-img {
+    width: 20px;
+    height: 20px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+}
+
+.header-bar {
+    background-color: #a7eca5;
+    display: flex;
+    align-items: center;
+    gap: 625px;
+    padding: 10px;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    margin: 0px 0px;
+    width: 905px;
+    border-radius: 12px;
+}
+
+ul li:nth-child(1)::marker {
+    color: purple;
+}
+ul li:nth-child(2)::marker {
+    color: red;
+}
+ul li:nth-child(3)::marker {
+    color: turquoise;
+}
+
+
+body {
+    padding-top: 120px;
+}
+
+.streak-bar {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;     
+    background-color: #d8eeff;
+    padding: 20px;
+    border-radius: 12px;
+    color: #2f3640;
+    gap: 10px;
+}
+
+.days-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+}
+
+.lessons-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lessons-list h2{
+    color: #2f3640;
+}
+
+.todo-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-items: flex-start;
+    background-color: #ffffff;
+    margin: 0px 250px;
+    height: 350px;
+    border:5px solid #2f3640;
+}
+
+.budget-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}

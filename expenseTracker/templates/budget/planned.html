@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="stylesheet" href="{% static 'budget/newTransCss.css' %}">
+</head>
+<body>
+    <div class="header-bar">
+        <div class="top-row">
+            <h1>Month - Year (add dropdown menu for months)</h1>
+            <a href="{% url 'newTrans' %}">
+                <img src="C:\Users\Benja\OneDrive\Desktop\ExpenseTracker\html\images\white-plus.jpg" alt="white-plus" class="circle-img">
+            </a>
+        </div>
+        <div class="bottom-row">
+            <a href="">Planned</a>
+            <a href="{% url 'spent' %}">Spent</a>
+            <a href="{% url 'remaining' %}">Remaining</a>
+        </div>
+    </div>
+
+    <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+    </ul>  
+
+    <div class="planned-income">
+        <h2>Planned</h2>
+        <h2>Income</h2>
+        <h3>(enter planned income)</h3>
+    </div>
+
+    <div class="incoming-income">
+        <div class="incoming-income-h2">
+            <div class="income-column">
+                <h2>Income</h2>
+                <input type="text" placeholder="e.g. Job #1 paycheck">
+            </div>
+            <div class="planned-column">
+                <h2>Planned</h2>
+                <input type="number" placeholder="$0.00">
+            </div>
+        </div>
+    </div>
+
+    <div class="income-sections">
+        <div class="budget-item">
+            <h2>Giving</h2>
+            <input type="text" placeholder="Description">
+            <input type="number" placeholder="$0.00">
+        </div>
+        <div class="budget-item">
+            <h2>Savings</h2>
+            <input type="text" placeholder="Description">
+            <input type="number" placeholder="$0.00">
+        </div>
+        <div class="budget-item">
+            <h2>Housing</h2>
+            <input type="text" placeholder="Description">
+            <input type="number" placeholder="$0.00">
+        </div>
+        <div class="budget-item">
+            <h2>Transportation</h2>
+            <input type="text" placeholder="Description">
+            <input type="number" placeholder="$0.00">
+        </div>
+        <div class="budget-item">
+            <h2>Food</h2>
+            <input type="text" placeholder="Description">
+            <input type="number" placeholder="$0.00">
+        </div>
+        <div class="budget-item">
+            <h2>Personal</h2>
+            <input type="text" placeholder="Description">
+            <input type="number" placeholder="$0.00">
+        </div>
+        <div class="budget-item">
+            <h2>Lifestyle</h2>
+            <input type="text" placeholder="Description">
+            <input type="number" placeholder="$0.00">
+        </div>
+        <div class="budget-item">
+            <h2>Health</h2>
+            <input type="text" placeholder="Description">
+            <input type="number" placeholder="$0.00">
+        </div>
+        <div class="budget-item">
+            <h2>Insurance</h2>
+            <input type="text" placeholder="Description">
+            <input type="number" placeholder="$0.00">
+        </div>
+        <div class="budget-item">
+            <h2>Debt</h2>
+            <input type="text" placeholder="Description">
+            <input type="number" placeholder="$0.00">
+        </div>
+    </div>
+
+
+</body>
+</html>

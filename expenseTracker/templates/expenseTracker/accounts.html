@@ -1,0 +1,16 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="stylesheet" href="{% static 'expenseTracker/accountsCss.css' %}">
+</head>
+<body>
+    <h1 class="header-bar">Accounts</h1>
+    <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+    </ul>
+    <h1>ability to pick associated bank here</h1>
+</body>
+</html>

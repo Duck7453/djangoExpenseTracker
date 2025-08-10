@@ -1,0 +1,41 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #a7eca5;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    text-align: center;
+    padding: 50px;
+}
+
+h1 {
+    color: #2f3640;
+    margin-bottom: 30px;
+}
+
+.nav-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.nav-list li {
+    margin: 20px 0;
+}
+
+.nav-list a {
+    text-decoration: none;
+    font-size: 20px;
+    color: #ffffff;
+    padding: 10px 20px;
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.nav-list a:hover {
+    background-color: #ffffff;
+    color: white;
+}
