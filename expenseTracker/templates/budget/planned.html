@@ -32,14 +32,14 @@
 
     <div class="incoming-income">
         <div class="incoming-income-h2">
-            <div class="income-column">
+            <form method="post" action="{% url 'add_income' %}">
+                {% csrf_token %}
                 <h2>Income</h2>
-                <input type="text" placeholder="e.g. Job #1 paycheck">
-            </div>
-            <div class="planned-column">
-                <h2>Planned</h2>
-                <input type="number" placeholder="$0.00">
-            </div>
+                <input type="text" name="description" placeholder="e.g. Job #1 paycheck">
+                <input type="number" name="amount" step="0.01" placeholder="$0.00">
+                <button type="submit">Save</button>
+            </form>
+
         </div>
     </div>
 

@@ -20,5 +20,5 @@ urlpatterns = [
     path("add_remaining_item/", views.add_remaining_item, name="add_remaining_item"),
     path("add_spent_item/", views.add_spent_item, name="add_spent_item"),
     path("budgetInfo/", views.view_budgetInfo, name="budgetInfo"),
-
+    path("add_income/", views.add_income, name="add_income"),
 ]

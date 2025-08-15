@@ -14,12 +14,14 @@ class BudgetItem(models.Model):
         ('Health', 'Health'),
         ('Insurance', 'Insurance'),
         ('Debt', 'Debt'),
+        ('Income', "Income"),
     ]
 
     TYPE_CHOICES = [
         ('planned', 'Planned'),
         ('spent', 'Spent'),
         ('remaining', 'Remaining'),
+        ('income', 'Income'),
     ]
 
     category = models.CharField(max_length = 50, choices=CATEGORY_CHOICES)

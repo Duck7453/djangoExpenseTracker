@@ -89,9 +89,24 @@ def add_spent_item(request):
 
     return redirect("budgetInfo")
 
+def add_income(request):
+    if request.method == "POST":
+        category = request.POST.get("category")
+        description = request.POST.get("description")
+        amount = request.POST.get("amount")
+
+        BudgetItem.objects.create(
+            category="Income",
+            notes=description,
+            amount=amount,
+            type="income"
+        )
+
+    return redirect("budgetInfo")    
 
 def home(request):
     return render(request, "expenseTracker/home.html")
+
 def view_budgetInfo(request):
     if request.method == "POST":
         category = request.POST.get("category")
@@ -108,10 +123,12 @@ def view_budgetInfo(request):
     total_planned = round(BudgetItem.objects.filter(type="planned").aggregate(total=Sum('amount'))['total'] or 0, 2)
     total_spent = round(BudgetItem.objects.filter(type="spent").aggregate(total=Sum('amount'))['total'] or 0, 2)
     total_remaining = round(BudgetItem.objects.filter(type="remaining").aggregate(total=Sum('amount'))['total'] or 0, 2)
-
+    total_income = round(BudgetItem.objects.filter(type="income").aggregate(total=Sum("amount"))['total'] or 0, 2)
+    income_remaining = total_income - total_spent
 
     return render(request, "budget/budgetInfo.html", {
         "total_planned": total_planned,
         "total_spent": total_spent,
-        "total_remaining": total_remaining
+        "total_remaining": total_remaining,
+        "income_remaining": income_remaining,
     })
