@@ -1,4 +1,5 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.db.models import Sum
 
 # Create your views here.
 
@@ -18,6 +19,7 @@ def view_accounts(request):
     return render(request, "expenseTracker/accounts.html")
 
 def view_insights(request):
+    BudgetItem.objects.all().delete() # TEMPORARY CHANGE LATER
     return render(request, "expenseTracker/insights.html")
 
 def view_profile(request):
@@ -37,3 +39,79 @@ def view_remaining_budget(request):
 
 def view_newTrans_budget(request):
     return render(request, "budget/newTrans.html")
+from .models import BudgetItem
+from django.shortcuts import redirect
+
+def add_planned_item(request):
+    if request.method == "POST":
+        category = request.POST.get("category")
+        description = request.POST.get("description")
+        amount = request.POST.get("amount")
+
+        BudgetItem.objects.create(
+            category=category,
+            notes=description,
+            amount=amount,
+            type="planned"
+        )
+
+    return redirect('budgetInfo')
+
+
+def add_remaining_item(request):
+    if request.method == "POST":
+        category = request.POST.get("category")
+        description = request.POST.get("description")
+        amount = request.POST.get("amount")
+
+        BudgetItem.objects.create(
+            category=category,
+            notes=description,
+            amount=amount,
+            type="remaining"
+        )
+
+    return redirect("budgetInfo")
+
+
+def add_spent_item(request):
+    if request.method == "POST":
+        category = request.POST.get("category")
+        description = request.POST.get("description")
+        amount = request.POST.get("amount")
+
+        BudgetItem.objects.create(
+            category=category,
+            notes=description,
+            amount=amount,
+            type="spent"
+        )
+
+    return redirect("budgetInfo")
+
+
+def home(request):
+    return render(request, "expenseTracker/home.html")
+def view_budgetInfo(request):
+    if request.method == "POST":
+        category = request.POST.get("category")
+        description = request.POST.get("description")
+        amount = request.POST.get("amount")
+        item_type = request.POST.get("type")  
+
+        BudgetItem.objects.create(
+            category=category,
+            notes=description,
+            amount=amount,
+            type=item_type or "planned"  
+        )
+    total_planned = round(BudgetItem.objects.filter(type="planned").aggregate(total=Sum('amount'))['total'] or 0, 2)
+    total_spent = round(BudgetItem.objects.filter(type="spent").aggregate(total=Sum('amount'))['total'] or 0, 2)
+    total_remaining = round(BudgetItem.objects.filter(type="remaining").aggregate(total=Sum('amount'))['total'] or 0, 2)
+
+
+    return render(request, "budget/budgetInfo.html", {
+        "total_planned": total_planned,
+        "total_spent": total_spent,
+        "total_remaining": total_remaining
+    })

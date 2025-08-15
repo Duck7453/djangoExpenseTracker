@@ -1,10 +1,11 @@
-from django.urls import path
+from django.urls import path, include
 from . import views
+from django.contrib import admin
 
 urlpatterns = [
     path('', views.view_home, name='home'),
     path('budget/', views.view_budget, name='budget'),
-    path('home/', views.view_home, name="home"),
+    path('home/', views.home, name="home"),
     path("transactions/", views.view_transactions, name="transactions"),
     path("today/", views.view_today, name="today"),
     path("accounts/", views.view_accounts, name="accounts"),
@@ -15,4 +16,9 @@ urlpatterns = [
     path("newTrans/", views.view_newTrans_budget, name="newTrans"),
     path("profile/", views.view_profile, name="profile"),
     path("budgetSummary/", views.view_budgetSummary, name="budgetSummary"),
+    path('add_planned_item/', views.add_planned_item, name='add_planned_item'),
+    path("add_remaining_item/", views.add_remaining_item, name="add_remaining_item"),
+    path("add_spent_item/", views.add_spent_item, name="add_spent_item"),
+    path("budgetInfo/", views.view_budgetInfo, name="budgetInfo"),
+
 ]

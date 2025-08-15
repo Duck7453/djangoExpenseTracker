@@ -1,0 +1,15 @@
+{% load static %}
+
+<h1> Gp
+    <li><a href="{% url 'home' %}">HOME </a></li>
+</h1>
+
+<h2>TOTALS</h2>
+
+<p>Planned: ${{ total_planned }}</p>
+<p>
+    Spent: ${{ total_spent }}
+</p>
+<p>
+    Remaining: ${{ total_remaining }}
+</p>
