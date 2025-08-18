@@ -44,16 +44,17 @@ from django.shortcuts import redirect
 
 def add_planned_item(request):
     if request.method == "POST":
-        category = request.POST.get("category")
-        description = request.POST.get("description")
-        amount = request.POST.get("amount")
-
-        BudgetItem.objects.create(
-            category=category,
-            notes=description,
-            amount=amount,
-            type="planned"
-        )
+        categories = request.POST.getlist("category[]")
+        descriptions = request.POST.getlist("description[]")
+        amounts = request.POST.getlist("amount[]")
+        for category, notes, amount in zip(categories, descriptions, amounts):
+            if notes.strip() or amount.strip():
+                BudgetItem.objects.create(
+                    category=category,
+                    notes=notes,
+                    amount=float(amount) if amount else 0,
+                    type="planned"
+                )
 
     return redirect('budgetInfo')
 
@@ -76,16 +77,17 @@ def add_remaining_item(request):
 
 def add_spent_item(request):
     if request.method == "POST":
-        category = request.POST.get("category")
-        description = request.POST.get("description")
-        amount = request.POST.get("amount")
-
-        BudgetItem.objects.create(
-            category=category,
-            notes=description,
-            amount=amount,
-            type="spent"
-        )
+        categories = request.POST.getlist("category[]")
+        descriptions = request.POST.getlist("description[]")
+        amounts = request.POST.getlist("amount[]")
+        for category, notes, amount in zip(categories, descriptions, amounts):
+            if notes.strip() or amount.strip(): 
+                BudgetItem.objects.create(
+                    category=category,
+                    notes=notes,
+                    amount=float(amount) if amount else 0,
+                    type="spent"
+                )
 
     return redirect("budgetInfo")
 
@@ -118,12 +120,12 @@ def view_budgetInfo(request):
             category=category,
             notes=description,
             amount=amount,
-            type=item_type or "planned"  
+            type=item_type,  
         )
     total_planned = round(BudgetItem.objects.filter(type="planned").aggregate(total=Sum('amount'))['total'] or 0, 2)
     total_spent = round(BudgetItem.objects.filter(type="spent").aggregate(total=Sum('amount'))['total'] or 0, 2)
-    total_remaining = round(BudgetItem.objects.filter(type="remaining").aggregate(total=Sum('amount'))['total'] or 0, 2)
-    total_income = round(BudgetItem.objects.filter(type="income").aggregate(total=Sum("amount"))['total'] or 0, 2)
+    total_remaining = round(BudgetItem.objects.filter(type="remaining").aggregate(total=Sum('amount'))['total']or 0, 2)
+    total_income = round(BudgetItem.objects.filter(type="income").aggregate(total=Sum("amount"))['total']or 0, 2)
     income_remaining = total_income - total_spent
 
     return render(request, "budget/budgetInfo.html", {

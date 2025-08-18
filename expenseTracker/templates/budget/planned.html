@@ -44,125 +44,94 @@
     </div>
 
     <div class="income-sections">
-        <!-- Giving -->
-        <div class="budget-item">
+        <div class="income-sections">
             <form method="post" action="{% url 'add_planned_item' %}">
                 {% csrf_token %}
-                <h2>Giving</h2>
-                <input type="hidden" name="category" value="Giving">
-                <input type="text" name="description" placeholder="Description">
-                <input type="number" name="amount" step = "0.01" placeholder="$0.00">
-                <button type="submit">Save</button>
+
+                <!-- Giving -->
+                <div class="budget-item">
+                    <h2>Giving</h2>
+                    <input type="hidden" name="category[]" value="Giving">
+                    <input type="text" name="description[]" placeholder="Description">
+                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                </div>
+
+                <!-- Food -->
+                <div class="budget-item">
+                    <h2>Food</h2>
+                    <input type="hidden" name="category[]" value="Food">
+                    <input type="text" name="description[]" placeholder="Description">
+                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                </div>
+
+                <!-- Utilities -->
+                <div class="budget-item">
+                    <h2>Utilities</h2>
+                    <input type="hidden" name="category[]" value="Utilities">
+                    <input type="text" name="description[]" placeholder="Description">
+                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                </div>
+
+                <!-- Housing -->
+                <div class="budget-item">
+                    <h2>Housing</h2>
+                    <input type="hidden" name="category[]" value="Housing">
+                    <input type="text" name="description[]" placeholder="Description">
+                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                </div>
+
+                <!-- Transportation -->
+                <div class="budget-item">
+                    <h2>Transportation</h2>
+                    <input type="hidden" name="category[]" value="Transportation">
+                    <input type="text" name="description[]" placeholder="Description">
+                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                </div>
+
+                <!-- Insurance -->
+                <div class="budget-item">
+                    <h2>Insurance</h2>
+                    <input type="hidden" name="category[]" value="Insurance">
+                    <input type="text" name="description[]" placeholder="Description">
+                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                </div>
+
+                <!-- Household Items -->
+                <div class="budget-item">
+                    <h2>Household Items</h2>
+                    <input type="hidden" name="category[]" value="Household Items">
+                    <input type="text" name="description[]" placeholder="Description">
+                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                </div>
+
+                <!-- Debt -->
+                <div class="budget-item">
+                    <h2>Debt</h2>
+                    <input type="hidden" name="category[]" value="Debt">
+                    <input type="text" name="description[]" placeholder="Description">
+                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                </div>
+
+                <!-- Entertainment -->
+                <div class="budget-item">
+                    <h2>Entertainment</h2>
+                    <input type="hidden" name="category[]" value="Entertainment">
+                    <input type="text" name="description[]" placeholder="Description">
+                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                </div>
+
+                <!-- Savings -->
+                <div class="budget-item">
+                    <h2>Savings</h2>
+                    <input type="hidden" name="category[]" value="Savings">
+                    <input type="text" name="description[]" placeholder="Description">
+                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                </div>
+
+                <button type="submit">Save All</button>
             </form>
         </div>
 
-        <!-- Food -->
-        <div class="budget-item">
-            <form method="post" action="{% url 'add_planned_item' %}">
-                {% csrf_token %}
-                <h2>Food</h2>
-                <input type="hidden" name="category" value="Food">
-                <input type="text" name="description" placeholder="Description">
-                <input type="number" name="amount" step = "0.01" placeholder="$0.00">
-                <button type="submit">Save</button>
-            </form>
-        </div>
-
-        <!-- Utilities -->
-        <div class="budget-item">
-            <form method="post" action="{% url 'add_planned_item' %}">
-                {% csrf_token %}
-                <h2>Utilities</h2>
-                <input type="hidden" name="category" value="Utilities">
-                <input type="text" name="description" placeholder="Description">
-                <input type="number" name="amount" step = "0.01" placeholder="$0.00">
-                <button type="submit">Save</button>
-            </form>
-        </div>
-
-        <!-- Housing -->
-        <div class="budget-item">
-            <form method="post" action="{% url 'add_planned_item' %}">
-                {% csrf_token %}
-                <h2>Housing</h2>
-                <input type="hidden" name="category" value="Housing">
-                <input type="text" name="description" placeholder="Description">
-                <input type="number" name="amount" step = "0.01" placeholder="$0.00">
-                <button type="submit">Save</button>
-            </form>
-        </div>
-
-        <!-- Transportation -->
-        <div class="budget-item">
-            <form method="post" action="{% url 'add_planned_item' %}">
-                {% csrf_token %}
-                <h2>Transportation</h2>
-                <input type="hidden" name="category" value="Transportation">
-                <input type="text" name="description" placeholder="Description">
-                <input type="number" name="amount" step = "0.01" placeholder="$0.00">
-                <button type="submit">Save</button>
-            </form>
-        </div>
-
-        <!-- Insurance -->
-        <div class="budget-item">
-            <form method="post" action="{% url 'add_planned_item' %}">
-                {% csrf_token %}
-                <h2>Insurance</h2>
-                <input type="hidden" name="category" value="Insurance">
-                <input type="text" name="description" placeholder="Description">
-                <input type="number" name="amount" step = "0.01" placeholder="$0.00">
-                <button type="submit">Save</button>
-            </form>
-        </div>
-
-        <!-- Household Items -->
-        <div class="budget-item">
-            <form method="post" action="{% url 'add_planned_item' %}">
-                {% csrf_token %}
-                <h2>Household Items</h2>
-                <input type="hidden" name="category" value="Household Items">
-                <input type="text" name="description" placeholder="Description">
-                <input type="number" name="amount" step = "0.01" placeholder="$0.00">
-                <button type="submit">Save</button>
-            </form>
-        </div>
-
-        <!-- Debt -->
-        <div class="budget-item">
-            <form method="post" action="{% url 'add_planned_item' %}">
-                {% csrf_token %}
-                <h2>Debt</h2>
-                <input type="hidden" name="category" value="Debt">
-                <input type="text" name="description" placeholder="Description">
-                <input type="number" name="amount" step = "0.01" placeholder="$0.00">
-                <button type="submit">Save</button>
-            </form>
-        </div>
-
-        <!-- Entertainment -->
-        <div class="budget-item">
-            <form method="post" action="{% url 'add_planned_item' %}">
-                {% csrf_token %}
-                <h2>Entertainment</h2>
-                <input type="hidden" name="category" value="Entertainment">
-                <input type="text" name="description" placeholder="Description">
-                <input type="number" name="amount" step = "0.01" placeholder="$0.00">
-                <button type="submit">Save</button>
-            </form>
-        </div>
-
-        <!-- Savings -->
-        <div class="budget-item">
-            <form method="post" action="{% url 'add_planned_item' %}">
-                {% csrf_token %}
-                <h2>Savings</h2>
-                <input type="hidden" name="category" value="Savings">
-                <input type="text" name="description" placeholder="Description">
-                <input type="number" name="amount" step = "0.01" placeholder="$0.00">
-                <button type="submit">Save</button>
-            </form>
-        </div>
     </div>
 
 
