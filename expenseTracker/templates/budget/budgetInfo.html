@@ -1,18 +1,48 @@
 {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Budget Info</title>
+    <link rel="stylesheet" href="{% static 'budget/newTransCss.css' %}">
+</head>
+<body>
+    <div class="header-bar">
+        <div class="top-row">
+            <h1>Budget Overview</h1>
+            <a href="{% url 'newTrans' %}">
+                <img src="{% static 'budget/images/white-plus.jpg' %}" alt="white-plus" class="circle-img">
+            </a>
+        </div>
+        <div class="bottom-row">
+            <a href="{% url 'planned' %}">Planned</a>
+            <a href="{% url 'spent' %}">Spent</a>
+        </div>
+    </div>
 
-<h1> Gp
-    <li><a href="{% url 'home' %}">HOME </a></li>
-</h1>
+    <!-- Totals -->
+    <div class="totals">
+        <h2>Totals</h2>
+        <p>Planned: ${{ total_planned }}</p>
+        <p>Spent: ${{ total_spent }}</p>
+        <p>Overall Remaining (Planned - Spent): <strong>${{ total_remaining }}</strong></p>
+        <p>Total Income: ${{ total_income }}</p>
+        <p>Income Remaining (Income - Spent): <strong>${{ income_remaining }}</strong></p>
+    </div>
 
-<h2>TOTALS</h2>
-
-<p>Planned: ${{ total_planned }}</p>
-<p>
-    Spent: ${{ total_spent }}
-</p>
-<p>
-    Remaining: ${{ total_remaining }}
-</p>
-<p>
-    Total Income Remaining: ${{ income_remaining}}
-</p>
+    <!-- Category Breakdown -->
+    <div class="categories">
+        <h2>By Category</h2>
+        <div class="income-sections">
+            {% for category, values in category_data %}
+                <div class="budget-item">
+                    <h3>{{ category|title }}</h3>
+                    <p>Planned: ${{ values.planned }}</p>
+                    <p>Spent: ${{ values.spent }}</p>
+                    <p><strong>Remaining: ${{ values.remaining }}</strong></p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

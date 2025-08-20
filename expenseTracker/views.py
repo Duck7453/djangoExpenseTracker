@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from django.db.models import Sum
-
+from collections import defaultdict
 # Create your views here.
 
 def view_home(request):
@@ -124,13 +124,28 @@ def view_budgetInfo(request):
         )
     total_planned = round(BudgetItem.objects.filter(type="planned").aggregate(total=Sum('amount'))['total'] or 0, 2)
     total_spent = round(BudgetItem.objects.filter(type="spent").aggregate(total=Sum('amount'))['total'] or 0, 2)
-    total_remaining = round(BudgetItem.objects.filter(type="remaining").aggregate(total=Sum('amount'))['total']or 0, 2)
+    total_remaining = total_planned - total_spent
     total_income = round(BudgetItem.objects.filter(type="income").aggregate(total=Sum("amount"))['total']or 0, 2)
+
+
     income_remaining = total_income - total_spent
+    categories = [choice[0] for choice in BudgetItem.CATEGORY_CHOICES]
+    category_data = defaultdict(lambda: {"planned": 0, "spent": 0, "remaining": 0})
+
+    for cat in categories:
+        planned = BudgetItem.objects.filter(type="planned", category=cat).aggregate(total=Sum("amount"))["total"] or 0
+        spent = BudgetItem.objects.filter(type="spent", category=cat).aggregate(total=Sum("amount"))["total"] or 0
+        remaining = round(planned - spent, 2)
+
+        category_data[cat]["planned"] = round(planned, 2)
+        category_data[cat]["spent"] = round(spent, 2)
+        category_data[cat]["remaining"] = remaining
 
     return render(request, "budget/budgetInfo.html", {
         "total_planned": total_planned,
         "total_spent": total_spent,
         "total_remaining": total_remaining,
+        "total_income": total_income,
         "income_remaining": income_remaining,
+        "category_data": category_data.items(), 
     })
