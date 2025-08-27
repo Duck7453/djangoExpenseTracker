@@ -1,6 +1,11 @@
 from django.shortcuts import render, redirect
 from django.db.models import Sum
 from collections import defaultdict
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth import login
+from .models import BudgetItem
+from django.shortcuts import redirect
+from django.contrib.auth.decorators import login_required
 # Create your views here.
 
 def view_home(request):
@@ -39,9 +44,9 @@ def view_remaining_budget(request):
 
 def view_newTrans_budget(request):
     return render(request, "budget/newTrans.html")
-from .models import BudgetItem
-from django.shortcuts import redirect
 
+
+@login_required
 def add_planned_item(request):
     if request.method == "POST":
         categories = request.POST.getlist("category[]")
@@ -53,12 +58,13 @@ def add_planned_item(request):
                     category=category,
                     notes=notes,
                     amount=float(amount) if amount else 0,
-                    type="planned"
+                    type="planned",
+                    user = request.user,
                 )
 
     return redirect('budgetInfo')
 
-
+@login_required
 def add_remaining_item(request):
     if request.method == "POST":
         category = request.POST.get("category")
@@ -69,12 +75,13 @@ def add_remaining_item(request):
             category=category,
             notes=description,
             amount=amount,
-            type="remaining"
+            type="remaining",
+            user = request.user,
         )
 
     return redirect("budgetInfo")
 
-
+@login_required
 def add_spent_item(request):
     if request.method == "POST":
         categories = request.POST.getlist("category[]")
@@ -86,11 +93,13 @@ def add_spent_item(request):
                     category=category,
                     notes=notes,
                     amount=float(amount) if amount else 0,
-                    type="spent"
+                    type="spent",
+                    user = request.user,
                 )
 
     return redirect("budgetInfo")
 
+@login_required
 def add_income(request):
     if request.method == "POST":
         category = request.POST.get("category")
@@ -101,7 +110,8 @@ def add_income(request):
             category="Income",
             notes=description,
             amount=amount,
-            type="income"
+            type="income",
+            user = request.user,
         )
 
     return redirect("budgetInfo")    
@@ -109,6 +119,7 @@ def add_income(request):
 def home(request):
     return render(request, "expenseTracker/home.html")
 
+@login_required
 def view_budgetInfo(request):
     if request.method == "POST":
         category = request.POST.get("category")
@@ -121,11 +132,12 @@ def view_budgetInfo(request):
             notes=description,
             amount=amount,
             type=item_type,  
+            user = request.user,
         )
-    total_planned = round(BudgetItem.objects.filter(type="planned").aggregate(total=Sum('amount'))['total'] or 0, 2)
-    total_spent = round(BudgetItem.objects.filter(type="spent").aggregate(total=Sum('amount'))['total'] or 0, 2)
+    total_planned = round(BudgetItem.objects.filter(user=request.user, type="planned").aggregate(total=Sum('amount'))['total'] or 0, 2)
+    total_spent = round(BudgetItem.objects.filter(user=request.user, type="spent").aggregate(total=Sum('amount'))['total'] or 0, 2)
     total_remaining = total_planned - total_spent
-    total_income = round(BudgetItem.objects.filter(type="income").aggregate(total=Sum("amount"))['total']or 0, 2)
+    total_income = round(BudgetItem.objects.filter(user=request.user, type="income").aggregate(total=Sum("amount"))['total']or 0, 2)
 
 
     income_remaining = total_income - total_spent
@@ -133,8 +145,8 @@ def view_budgetInfo(request):
     category_data = defaultdict(lambda: {"planned": 0, "spent": 0, "remaining": 0})
 
     for cat in categories:
-        planned = BudgetItem.objects.filter(type="planned", category=cat).aggregate(total=Sum("amount"))["total"] or 0
-        spent = BudgetItem.objects.filter(type="spent", category=cat).aggregate(total=Sum("amount"))["total"] or 0
+        planned = BudgetItem.objects.filter(user=request.user, type="planned", category=cat).aggregate(total=Sum("amount"))["total"] or 0
+        spent = BudgetItem.objects.filter(user=request.user, type="spent", category=cat).aggregate(total=Sum("amount"))["total"] or 0
         remaining = round(planned - spent, 2)
 
         category_data[cat]["planned"] = round(planned, 2)
@@ -148,4 +160,18 @@ def view_budgetInfo(request):
         "total_income": total_income,
         "income_remaining": income_remaining,
         "category_data": category_data.items(), 
+        "user" : request.user,
     })
+
+
+def register(request):
+    if request.method == "POST":
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect("home")
+    else:
+        form = UserCreationForm()
+    return render(request, "expenseTracker/register.html", {"form": form})
+

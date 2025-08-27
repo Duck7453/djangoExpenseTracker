@@ -3,12 +3,12 @@ from . import views
 from django.contrib import admin
 
 urlpatterns = [
-    path('', views.view_home, name='home'),
+    path('', views.register, name='home'),
     path('budget/', views.view_planned_budget, name='budget'),
     path('home/', views.home, name="home"),
     path("transactions/", views.view_transactions, name="transactions"),
     path("today/", views.view_today, name="today"),
-    path("accounts/", views.view_accounts, name="accounts"),
+    path("accounts/", views.register, name="accounts"),
     path("insights/", views.view_insights, name="insights"),
     path("spent/", views.view_spent_budget, name="spent"),
     path("planned/", views.view_planned_budget, name="planned"),
@@ -21,4 +21,6 @@ urlpatterns = [
     path("add_spent_item/", views.add_spent_item, name="add_spent_item"),
     path("budgetInfo/", views.view_budgetInfo, name="budgetInfo"),
     path("add_income/", views.add_income, name="add_income"),
+    path("register/", views.register, name="register"),
+    path("user/", include("django.contrib.auth.urls"))
 ]
