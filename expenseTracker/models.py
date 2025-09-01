@@ -1,6 +1,14 @@
 from django.db import models
-from django.contrib.auth.models import User
+from django.contrib.auth.models import AbstractUser
+from django.conf import settings
 # Create your models here.
+
+class CustomUser(AbstractUser):
+    streak_count = models.PositiveBigIntegerField(default = 1)
+    
+    def __str__(self):
+        return self.username
+    
 
 class BudgetItem(models.Model):
     CATEGORY_CHOICES = [
@@ -28,11 +36,8 @@ class BudgetItem(models.Model):
     amount = models.DecimalField(max_digits = 10, decimal_places=2)
     notes = models.TextField(blank =True, null = True)
     type = models.CharField(max_length=10, choices = TYPE_CHOICES)
-    user = models.ForeignKey("auth.User", on_delete=models.CASCADE)
-
-    # date_added = models.DateTimeField(auto_now_add=True)
-    # date_updated = models.DateTimeField(auto_now = True)
-
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
 
     def __str__(self):
         return f"{self.category} - {self.type} - ${self.amount}"
+    

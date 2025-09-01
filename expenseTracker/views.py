@@ -1,11 +1,12 @@
 from django.shortcuts import render, redirect
 from django.db.models import Sum
 from collections import defaultdict
-from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
 from .models import BudgetItem
 from django.shortcuts import redirect
 from django.contrib.auth.decorators import login_required
+from django.utils import timezone
+from .forms import CustomUserCreationForm
 # Create your views here.
 
 def view_home(request):
@@ -18,7 +19,7 @@ def view_transactions(request):
     return render(request, "expenseTracker/transactions.html")
 
 def view_today(request):
-    return render(request, "expenseTracker/today.html")
+    return render(request, "expenseTracker/today.html", {"user": request.user})
 
 def view_accounts(request):
     return render(request, "expenseTracker/accounts.html")
@@ -114,7 +115,7 @@ def add_income(request):
             user = request.user,
         )
 
-    return redirect("budgetInfo")    
+    return redirect("planned")    
 
 def home(request):
     return render(request, "expenseTracker/home.html")
@@ -153,6 +154,13 @@ def view_budgetInfo(request):
         category_data[cat]["spent"] = round(spent, 2)
         category_data[cat]["remaining"] = remaining
 
+    if request.user.last_login.date() == timezone.localdate():
+        pass
+    elif request.user.last_login.date() == timezone.localdate() - timezone.timedelta(days = 1):
+        request.user.streak_count += 1
+    else:
+        request.user.streak_count = 1
+
     return render(request, "budget/budgetInfo.html", {
         "total_planned": total_planned,
         "total_spent": total_spent,
@@ -161,17 +169,19 @@ def view_budgetInfo(request):
         "income_remaining": income_remaining,
         "category_data": category_data.items(), 
         "user" : request.user,
+        "date" : request.user.last_login.date(),
+        "streak" : request.user.streak_count,
     })
 
 
 def register(request):
     if request.method == "POST":
-        form = UserCreationForm(request.POST)
+        form = CustomUserCreationForm(request.POST)
         if form.is_valid():
             user = form.save()
-            login(request, user)
+            login(request, user)  
             return redirect("home")
     else:
-        form = UserCreationForm()
+        form = CustomUserCreationForm()
     return render(request, "expenseTracker/register.html", {"form": form})
 
