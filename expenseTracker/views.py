@@ -49,6 +49,10 @@ def view_newTrans_budget(request):
 
 @login_required
 def add_planned_item(request):
+    total_planned = round(BudgetItem.objects.filter(user=request.user, type="planned").aggregate(total=Sum('amount'))['total'] or 0, 2)
+    total_spent = round(BudgetItem.objects.filter(user=request.user, type="spent").aggregate(total=Sum('amount'))['total'] or 0, 2)
+    total_remaining = total_planned - total_spent
+    print("checked add_planned_item")
     if request.method == "POST":
         print("POST DATA:", request.POST)
         categories = request.POST.getlist("category")
@@ -63,8 +67,10 @@ def add_planned_item(request):
                     type="planned",
                     user = request.user,
                 )
-
-    return redirect('budgetInfo')
+        total_planned = round(BudgetItem.objects.filter(user=request.user, type="planned").aggregate(total=Sum('amount'))['total'] or 0, 2)
+        total_spent = round(BudgetItem.objects.filter(user=request.user, type="spent").aggregate(total=Sum('amount'))['total'] or 0, 2)
+        total_remaining = total_planned - total_spent
+    return render(request, "budget/planned.html", {"total_planned" : total_remaining})
 
 @login_required
 def add_remaining_item(request):
@@ -85,6 +91,9 @@ def add_remaining_item(request):
 
 @login_required
 def add_spent_item(request):
+    total_planned = round(BudgetItem.objects.filter(user=request.user, type="planned").aggregate(total=Sum('amount'))['total'] or 0, 2)
+    total_spent = round(BudgetItem.objects.filter(user=request.user, type="spent").aggregate(total=Sum('amount'))['total'] or 0, 2)
+    total_remaining = total_planned - total_spent
     if request.method == "POST":
         categories = request.POST.getlist("category[]")
         descriptions = request.POST.getlist("description[]")
@@ -98,8 +107,10 @@ def add_spent_item(request):
                     type="spent",
                     user = request.user,
                 )
-
-    return redirect("budgetInfo")
+        total_planned = round(BudgetItem.objects.filter(user=request.user, type="planned").aggregate(total=Sum('amount'))['total'] or 0, 2)
+        total_spent = round(BudgetItem.objects.filter(user=request.user, type="spent").aggregate(total=Sum('amount'))['total'] or 0, 2)
+        total_remaining = total_planned - total_spent
+    return render(request, "budget/spent.html", {"money_left": total_remaining})
 
 @login_required
 def add_income(request):
@@ -167,8 +178,6 @@ def view_budgetInfo(request):
         "total_planned": total_planned,
         "total_spent": total_spent,
         "total_remaining": total_remaining,
-        "total_income": total_income,
-        "income_remaining": income_remaining,
         "category_data": category_data.items(), 
         "user" : request.user,
         "date" : request.user.last_login.date(),

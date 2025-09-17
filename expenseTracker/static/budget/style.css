@@ -37,5 +37,5 @@ h1 {
 
 .nav-list a:hover {
     background-color: #ffffff;
-    color: white;
+    color: rgb(255, 255, 255);
 }

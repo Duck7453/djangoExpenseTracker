@@ -4,14 +4,14 @@ from django.contrib import admin
 
 urlpatterns = [
     path('', views.register, name='home'),
-    path('budget/', views.view_planned_budget, name='budget'),
+    path('budget/', views.add_planned_item, name='budget'),
     path('home/', views.home, name="home"),
     path("transactions/", views.view_transactions, name="transactions"),
     path("today/", views.view_today, name="today"),
     path("accounts/", views.register, name="accounts"),
     path("insights/", views.view_insights, name="insights"),
-    path("spent/", views.view_spent_budget, name="spent"),
-    path("planned/", views.view_planned_budget, name="planned"),
+    path("spent/", views.add_spent_item, name="spent"),
+    path("planned/", views.add_planned_item, name="planned"),
     path("remaining/", views.view_budgetInfo, name="remaining"),
     path("newTrans/", views.view_newTrans_budget, name="newTrans"),
     path("profile/", views.view_profile, name="profile"),

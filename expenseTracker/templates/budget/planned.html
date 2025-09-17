@@ -25,23 +25,11 @@
         <li><a href="{% url 'home' %}">Home</a></li>
     </ul>  
 
-    <div class="planned-income">
-        <h2>Planned</h2>
-        <h2>Income</h2>
-        <h3>(enter planned income)</h3>
-    </div>
 
     <div class="incoming-income">
-        <div class="incoming-income-h2">
-            <form method="post" action="{% url 'add_income' %}">
-                {% csrf_token %}
-                <h2>Income</h2>
-                <input type="text" name="description" placeholder="e.g. Job #1 paycheck">
-                <input type="number" name="amount" step="0.01" placeholder="$0.00">
-                <button type="submit">Save</button>
-            </form>
-
-        </div>
+        <h1>
+            PLANNED INCOME: ${{ total_planned }}
+        </h1>
     </div>
 
     <div class="income-sections">
