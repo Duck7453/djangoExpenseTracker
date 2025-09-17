@@ -6,6 +6,7 @@
     <title>Home</title>
     <link rel="stylesheet" href="{% static 'budget/newTransCss.css' %}">
 </head>
+
 <body>
     <div class="header-bar">
         <div class="top-row">
@@ -49,83 +50,115 @@
                 {% csrf_token %}
 
                 <!-- Giving -->
-                <div class="budget-item">
+                <div class="budget-item" id="giving-section">
                     <h2>Giving</h2>
-                    <input type="hidden" name="category[]" value="Giving">
-                    <input type="text" name="description[]" placeholder="Description">
-                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                    <!-- <input type="hidden" name="category" value="Giving"> -->
+                    <div class="inputs">
+                        <input type="hidden" name="category" value="Giving">
+                        <input type="text" name="description" placeholder="Description">
+                        <input type="number" name="amount" step="0.01" placeholder="$0.00">
+                    </div>
+                    <button type="button" class="add-btn" onclick="addMore('giving-section')">+ Add More</button>
                 </div>
 
                 <!-- Food -->
-                <div class="budget-item">
+                <div class="budget-item" id="food-section">
                     <h2>Food</h2>
-                    <input type="hidden" name="category[]" value="Food">
-                    <input type="text" name="description[]" placeholder="Description">
-                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                    <!-- <input type="hidden" name="category" value="Food"> -->
+                    <div class="inputs">
+                        <input type="hidden" name="category" value="Food">
+                        <input type="text" name="description" placeholder="Description">
+                        <input type="number" name="amount" step="0.01" placeholder="$0.00">
+                    </div>
+                    <button type="button" class="add-btn" onclick="addMore('food-section')">+ Add More</button>
                 </div>
 
                 <!-- Utilities -->
-                <div class="budget-item">
+                <div class="budget-item" id="utilities-section">
                     <h2>Utilities</h2>
-                    <input type="hidden" name="category[]" value="Utilities">
-                    <input type="text" name="description[]" placeholder="Description">
-                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                    <div class="inputs">
+                        <input type="hidden" name="category" value="Utilities">
+                        <input type="text" name="description" placeholder="Description">
+                        <input type="number" name="amount" step="0.01" placeholder="$0.00">
+                    </div>
+                    <button type="button" class="add-btn" onclick="addMore('utilities-section')">+ Add More</button>
                 </div>
 
                 <!-- Housing -->
-                <div class="budget-item">
+                <div class="budget-item" id="housing-section">
                     <h2>Housing</h2>
-                    <input type="hidden" name="category[]" value="Housing">
-                    <input type="text" name="description[]" placeholder="Description">
-                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                    <div class="inputs">
+                        <input type="hidden" name="category" value="Housing">
+                        <input type="text" name="description" placeholder="Description">
+                        <input type="number" name="amount" step="0.01" placeholder="$0.00">
+                    </div>
+                    <button type="button" class="add-btn" onclick="addMore('housing-section')">+ Add More</button>
                 </div>
 
                 <!-- Transportation -->
-                <div class="budget-item">
+                <div class="budget-item" id="transportation-section">
                     <h2>Transportation</h2>
-                    <input type="hidden" name="category[]" value="Transportation">
-                    <input type="text" name="description[]" placeholder="Description">
-                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                    <div class="inputs">
+                        <input type="hidden" name="category" value="Transportation">
+                        <input type="text" name="description" placeholder="Description">
+                        <input type="number" name="amount" step="0.01" placeholder="$0.00">
+                    </div>
+                    <button type="button" class="add-btn" onclick="addMore('transportation-section')">+ Add More</button>
                 </div>
 
                 <!-- Insurance -->
-                <div class="budget-item">
+                <div class="budget-item" id="insurance-section">
                     <h2>Insurance</h2>
-                    <input type="hidden" name="category[]" value="Insurance">
-                    <input type="text" name="description[]" placeholder="Description">
-                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                    <div class="inputs">
+                        <input type="hidden" name="category" value="Insurance">
+                        <input type="text" name="description" placeholder="Description">
+                        <input type="number" name="amount" step="0.01" placeholder="$0.00">
+                    </div>
+                    <button type="button" class="add-btn" onclick="addMore('insurance-section')">+ Add More</button>
                 </div>
 
-                <!-- Household Items -->
-                <div class="budget-item">
-                    <h2>Household Items</h2>
-                    <input type="hidden" name="category[]" value="Household Items">
-                    <input type="text" name="description[]" placeholder="Description">
-                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                <!-- Health -->
+                <div class="budget-item" id="health-section">
+                    <h2>Health</h2>
+                    <div class="inputs">
+                        <input type="hidden" name="category" value="Health">
+                        <input type="text" name="description" placeholder="Description">
+                        <input type="number" name="amount" step="0.01" placeholder="$0.00">
+                    </div>
+                    <button type="button" class="add-btn" onclick="addMore('health-section')">+ Add More</button>
                 </div>
 
                 <!-- Debt -->
-                <div class="budget-item">
+                <div class="budget-item" id="debt-section">
                     <h2>Debt</h2>
-                    <input type="hidden" name="category[]" value="Debt">
-                    <input type="text" name="description[]" placeholder="Description">
-                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                    <div class="inputs">
+                        <input type="hidden" name="category" value="Debt">
+                        <input type="text" name="description" placeholder="Description">
+                        <input type="number" name="amount" step="0.01" placeholder="$0.00">
+                    </div>
+                    <button type="button" class="add-btn" onclick="addMore('debt-section')">+ Add More</button>
                 </div>
 
-                <!-- Entertainment -->
-                <div class="budget-item">
-                    <h2>Entertainment</h2>
-                    <input type="hidden" name="category[]" value="Entertainment">
-                    <input type="text" name="description[]" placeholder="Description">
-                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                <!-- Lifestyle -->
+                <div class="budget-item" id="lifestyle-section">
+                    <h2>Lifestyle</h2>
+                    <div class="inputs">
+                        <input type="hidden" name="category" value="Lifestyle">
+                        <input type="text" name="description" placeholder="Description">
+                        <input type="number" name="amount" step="0.01" placeholder="$0.00">
+                    </div>
+                    <button type="button" class="add-btn" onclick="addMore('lifestyle-section')">+ Add More</button>
                 </div>
 
                 <!-- Savings -->
-                <div class="budget-item">
+                <div class="budget-item" id="savings-section">
                     <h2>Savings</h2>
-                    <input type="hidden" name="category[]" value="Savings">
-                    <input type="text" name="description[]" placeholder="Description">
-                    <input type="number" name="amount[]" step="0.01" placeholder="$0.00">
+                    <div class="inputs">
+                        <input type="hidden" name="category" value="Savings">
+                        <input type="text" name="description" placeholder="Description">
+                        <input type="number" name="amount" step="0.01" placeholder="$0.00">
+                    </div>
+                    <button type="button" class="add-btn" onclick="addMore('savings-section')">+ Add More</button>
                 </div>
 
                 <button type="submit">Save All</button>
@@ -133,7 +166,20 @@
         </div>
 
     </div>
-
+<script>
+    function addMore(sectionId) {
+        const section = document.getElementById(sectionId);
+        const firstInputSet = section.querySelector(".inputs");
+        const newInputSet = firstInputSet.cloneNode(true);
+        newInputSet.querySelectorAll("input").forEach(input => {
+            if (input.type === "text" || input.type === "number") {
+                input.value = "";
+            }
+        });
+        section.insertBefore(newInputSet, section.querySelector(".add-btn"));
+    }
+</script>
 
 </body>
 </html>
+

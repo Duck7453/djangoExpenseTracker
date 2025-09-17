@@ -13,15 +13,15 @@ class CustomUser(AbstractUser):
 class BudgetItem(models.Model):
     CATEGORY_CHOICES = [
         ('Giving', 'Giving'),
-        ('Savings', 'Savings'),
+        ('Food', 'Food'),
+        ('Utilities', 'Utilities'),
         ('Housing', 'Housing'),
         ('Transportation', 'Transportation'),
-        ('Food', 'Food'),
-        ('Personal', 'Personal'),
-        ('Lifestyle', 'Lifestyle'),
-        ('Health', 'Health'),
         ('Insurance', 'Insurance'),
+        ('Health', 'Health'),
         ('Debt', 'Debt'),
+        ('Lifestyle', 'Lifestyle'),
+        ('Savings', 'Savings'),
         ('Income', "Income"),
     ]
 

@@ -50,9 +50,10 @@ def view_newTrans_budget(request):
 @login_required
 def add_planned_item(request):
     if request.method == "POST":
-        categories = request.POST.getlist("category[]")
-        descriptions = request.POST.getlist("description[]")
-        amounts = request.POST.getlist("amount[]")
+        print("POST DATA:", request.POST)
+        categories = request.POST.getlist("category")
+        descriptions = request.POST.getlist("description")
+        amounts = request.POST.getlist("amount")
         for category, notes, amount in zip(categories, descriptions, amounts):
             if notes.strip() or amount.strip():
                 BudgetItem.objects.create(
@@ -123,18 +124,19 @@ def home(request):
 @login_required
 def view_budgetInfo(request):
     if request.method == "POST":
-        category = request.POST.get("category")
-        description = request.POST.get("description")
-        amount = request.POST.get("amount")
-        item_type = request.POST.get("type")  
-
-        BudgetItem.objects.create(
-            category=category,
-            notes=description,
-            amount=amount,
-            type=item_type,  
-            user = request.user,
-        )
+        categories = request.POST.getlist("category")
+        descriptions = request.POST.getlist("description")
+        amounts = request.POST.getlist("amount")
+        item_types = request.POST.getlist("type")  
+        for category, description, amount, item_type in zip(categories, descriptions, amounts, item_types):
+            if description and amount:
+                BudgetItem.objects.create(
+                    category=category,
+                    notes=description,
+                    amount=amount,
+                    type=item_type,  
+                    user = request.user,
+                )
     total_planned = round(BudgetItem.objects.filter(user=request.user, type="planned").aggregate(total=Sum('amount'))['total'] or 0, 2)
     total_spent = round(BudgetItem.objects.filter(user=request.user, type="spent").aggregate(total=Sum('amount'))['total'] or 0, 2)
     total_remaining = total_planned - total_spent
